@@ -3,13 +3,12 @@
 **Abhijeet Bhaskaran** — Operations Manager → Data Analyst | Excel · Power BI · SQL · SAP
 Coventry, UK
 
-> Live dashboard: [ADD YOUR LIVE DASHBOARD LINK HERE]
+> Live dashboard: [View the dashboard](https://muse.ai/s/retail-sales-dashboard-kxa6xexty4xdxhls/LA9Amwk8AT1b7VRKBrbWgmJVjla8e2dt4CE-frgCKbg)
 
 Tesco, Sainsbury's, Asda, Aldi and Morrisons, compared on real shelf prices scraped daily from their own websites — 9,529,242 price records covering 9 Jan – 13 Apr 2024.
 
 **Question:** which supermarket is cheapest, and does the answer change by category, or by own-brand vs branded?
 
-![Dashboard screenshot](images/dashboard.png)
 
 ## Headline results (all categories)
 
