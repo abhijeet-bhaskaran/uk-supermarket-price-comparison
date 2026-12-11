@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK Supermarket Price Comparison — Abhijeet Bhaskaran</title>
+<meta name="description" content="Comparing shelf prices across Tesco, Sainsbury's, Asda, Aldi and Morrisons using 9.5 million real daily prices from January to April 2024.">
+<style>
+  :root{
+    --orange:#f06c00;
+    --orange-dark:#c85600;
+    --ink:#1a1a1a;
+    --muted:#5c5c5c;
+    --bg:#fff7f0;
+    --card:#ffffff;
+    --line:#f0e2d4;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  header{
+    background:var(--orange);
+    color:#fff;
+    padding:2.5rem 1.25rem 2rem;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+  header .wrap{padding:0}
+  h1{margin:0 0 .4rem;font-size:2rem;line-height:1.2}
+  header p{margin:.25rem 0;max-width:44rem}
+  .byline{opacity:.92;font-size:.95rem}
+  main{padding:1.75rem 0 3rem}
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:1rem;
+    margin-bottom:1.5rem;
+  }
+  .stat{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:1rem 1.1rem;
+  }
+  .stat .num{font-size:1.6rem;font-weight:700;color:var(--orange-dark)}
+  .stat .label{color:var(--muted);font-size:.9rem}
+  section{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:1.4rem 1.5rem;
+    margin-bottom:1.5rem;
+  }
+  h2{margin:0 0 .6rem;font-size:1.3rem}
+  h3{margin:1.1rem 0 .4rem;font-size:1.05rem}
+  p{margin:.5rem 0}
+  .bar-row{
+    display:grid;
+    grid-template-columns:110px 1fr 64px;
+    align-items:center;
+    gap:.75rem;
+    margin:.45rem 0;
+    font-size:.95rem;
+  }
+  .bar-track{background:#f7e8d8;border-radius:6px;height:22px;overflow:hidden}
+  .bar-fill{background:var(--orange);height:100%;border-radius:6px}
+  .bar-fill.alt{background:#8a8a8a}
+  .bar-val{font-weight:600;text-align:right}
+  ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+  li{margin:.3rem 0}
+  .note{color:var(--muted);font-size:.92rem}
+  a{color:var(--orange-dark)}
+  footer{color:var(--muted);font-size:.9rem;padding:0 0 2.5rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>UK Supermarket Price Comparison</h1>
+    <p>Tesco, Sainsbury's, Asda, Aldi and Morrisons compared on 9.5 million real daily shelf prices, January to April 2024.</p>
+    <p class="byline">By Abhijeet Bhaskaran · SQL, Excel and Power BI · <a href="https://github.com/abhijeet-bhaskaran/uk-supermarket-price-comparison" style="color:#fff">View the project on GitHub</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="num">9,529,242</div><div class="label">daily shelf-price records analysed</div></div>
+    <div class="stat"><div class="num">125,730</div><div class="label">distinct product names</div></div>
+    <div class="stat"><div class="num">5</div><div class="label">supermarket chains compared</div></div>
+    <div class="stat"><div class="num">9 Jan – 13 Apr 2024</div><div class="label">date range covered</div></div>
+  </div>
+
+  <section>
+    <h2>Median shelf price by supermarket</h2>
+    <p>Aldi's median shelf price was the lowest by a clear margin. Tesco, Sainsbury's and Asda all sat at £3.00, with Morrisons in between. Medians reflect each chain's product mix as well as its pricing, so they are a starting point rather than a like-for-like verdict.</p>
+    <div class="bar-row"><span>Aldi</span><div class="bar-track"><div class="bar-fill" style="width:53%"></div></div><span class="bar-val">£1.59</span></div>
+    <div class="bar-row"><span>Morrisons</span><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div><span class="bar-val">£2.80</span></div>
+    <div class="bar-row"><span>Tesco</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">£3.00</span></div>
+    <div class="bar-row"><span>Sainsbury's</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">£3.00</span></div>
+    <div class="bar-row"><span>Asda</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">£3.00</span></div>
+  </section>
+
+  <section>
+    <h2>Like-for-like: Tesco vs Sainsbury's</h2>
+    <p>Matching identical product names sold by both chains gives a fairer comparison. On 1,576 identical products, the Tesco basket totalled £7,367.27 against £7,512.54 at Sainsbury's — Tesco cheaper by £145.27, or 1.9%.</p>
+    <div class="bar-row"><span>Tesco</span><div class="bar-track"><div class="bar-fill" style="width:98%"></div></div><span class="bar-val">£7,367</span></div>
+    <div class="bar-row"><span>Sainsbury's</span><div class="bar-track"><div class="bar-fill alt" style="width:100%"></div></div><span class="bar-val">£7,513</span></div>
+    <ul>
+      <li>Tesco was cheaper on 555 of the identical products.</li>
+      <li>Sainsbury's was cheaper on 349.</li>
+      <li>672 products cost exactly the same at both.</li>
+    </ul>
+    <p>Exact-name matching is strict: 4,508 products appeared in at least two chains and 179 in at least three, but none appeared in all five — own-brand naming makes a five-way like-for-like basket impossible from this data.</p>
+  </section>
+
+  <section>
+    <h2>Did prices move over the period?</h2>
+    <p>Comparing the first week of January with the last week of the data in April, the median price change was 0.0% at every chain. Shelf prices were broadly flat across the period; most movement was in individual promotions rather than across-the-board rises.</p>
+  </section>
+
+  <section>
+    <h2>How this was built</h2>
+    <ol>
+      <li><strong>Cleaning</strong> — standardised the five Kaggle CSVs (827 MB uncompressed): supermarket names harmonised ("Sains" → Sainsbury's), dates parsed, product names normalised for matching, and every aggregate calculated from the cleaned file.</li>
+      <li><strong>SQL</strong> — median prices, like-for-like basket totals and price-change calculations written as SQL queries, available in the <a href="https://github.com/abhijeet-bhaskaran/uk-supermarket-price-comparison">GitHub repository</a>.</li>
+      <li><strong>Dashboard</strong> — supermarket and category dimensions with median measures and a category slicer driving every panel.</li>
+      <li><strong>Excel</strong> — spot checks of the headline figures against the raw files: coverage gaps, the duplicate scrape, Morrisons variability and the matching rule.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Data source and limitations</h2>
+    <p>Source: <a href="https://www.kaggle.com/datasets/declanmcalinden/time-series-uk-supermarket-data">Time Series UK Supermarket Data</a> on Kaggle (Apache 2.0), daily scraped shelf prices from 9 January to 13 April 2024.</p>
+    <ul>
+      <li>These are scraped shelf prices, not sales data — no transaction volumes are published, so nothing here measures what shoppers actually bought.</li>
+      <li>Four dates are missing from the scrape. Tesco has no data for 14 January 2024 and roughly double the usual records on 15 January, suggesting a catch-up scrape.</li>
+      <li>Morrisons coverage varies day to day, so its medians are less stable than the other chains'.</li>
+      <li>Price-per-unit fields mix units and contain zeros, so all analysis uses shelf price.</li>
+      <li>Loyalty-card prices and multi-buy promotions are excluded — shelf price only.</li>
+    </ul>
+    <p class="note">Full cleaning rules and limits are documented in the repository's data note.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Abhijeet Bhaskaran · Coventry, UK · <a href="https://www.linkedin.com/in/abhijeet-bhaskaran-810634191">LinkedIn</a> · <a href="https://github.com/abhijeet-bhaskaran">GitHub</a></p>
+</footer>
+</body>
+</html>
