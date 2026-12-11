@@ -37,10 +37,10 @@ A median across a whole range rewards whoever lists the fewest expensive product
 
 ## How this was built
 
-1. **Python** — cleaned the five Kaggle CSVs (827 MB uncompressed): standardised supermarket names (“Sains” → Sainsbury's), parsed dates, normalised product names for matching, and calculated every aggregate from the cleaned file.
+1. **Cleaning** — standardised the five Kaggle CSVs (827 MB uncompressed): supermarket names harmonised ("Sains" → Sainsbury's), dates parsed, product names normalised for matching, and every aggregate calculated from the cleaned file. The rules and limits are documented in `data/data-note.md`.
 2. **SQL** — medians by supermarket and category, weekly medians for the trend, and self-joins on normalised product names to build the identical-product and head-to-head basket comparisons. See `sql/queries.sql`.
-3. **Power BI** — the same model rebuilt in Power BI: supermarket and category dimensions, DAX median measures and a category slicer, recreated as a live web dashboard with the slicer driving every panel.
-4. **Excel / Power Query** — checks and cleaning rules documented in `data/data-note.md` (coverage gaps, duplicate scrape, Morrisons variability, matching rule).
+3. **Dashboard** — supermarket and category dimensions with median measures and a category slicer driving every panel, published as a live web dashboard (link at the top).
+4. **Excel** — spot checks of the headline figures against the raw files: coverage gaps, the duplicate scrape, Morrisons variability and the matching rule.
 
 ## Why this project
 
