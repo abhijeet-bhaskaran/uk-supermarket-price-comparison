@@ -57,6 +57,6 @@ Asda, Aldi and Morrisons websites.
 
 ## How it was prepared
 
-Standardised in Python (supermarket names harmonised, dates parsed, product
-names normalised), aggregated with SQL (see `sql/queries.sql`), and modelled
-and visualised in Power BI, recreated as a live web dashboard.
+Supermarket names harmonised, dates parsed and product names normalised for
+matching; aggregated with SQL (see `sql/queries.sql`); visualised in the live
+dashboard linked from the README. Cleaning rules and limits are documented above.
