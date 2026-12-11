@@ -3,7 +3,7 @@
 **Abhijeet Bhaskaran** — Operations Manager → Data Analyst | Excel · Power BI · SQL · SAP
 Coventry, UK
 
-> Live dashboard: [View the dashboard](https://muse.ai/s/retail-sales-dashboard-kxa6xexty4xdxhls/LA9Amwk8AT1b7VRKBrbWgmJVjla8e2dt4CE-frgCKbg)
+> Live dashboard: [View the dashboard](https://abhijeet-bhaskaran.github.io/uk-supermarket-price-comparison/)
 
 Tesco, Sainsbury's, Asda, Aldi and Morrisons, compared on real shelf prices scraped daily from their own websites — 9,529,242 price records covering 9 Jan – 13 Apr 2024.
 
